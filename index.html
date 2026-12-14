@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le site qui répond — démo IA.LPHA</title>
+<style>
+  :root{--bg:#05080A;--ink:#F4FBFD;--cyan:#22D8F5;--muted:#9db8c0;--line:rgba(34,216,245,.28);--card:#0a1116}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  a{color:var(--cyan)} .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .logo{font-weight:900;letter-spacing:.02em;font-size:22px}.logo b{color:var(--cyan);text-shadow:0 0 14px rgba(34,216,245,.8)}
+  .badge{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:13px}
+  .hero{padding:56px 0 28px;position:relative;overflow:hidden}
+  .fil-neon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .fil-neon .halo{fill:none;stroke:var(--cyan);stroke-width:11;stroke-linecap:round;opacity:.16;filter:blur(7px)}
+  .fil-neon .tube{fill:none;stroke:var(--cyan);stroke-width:4.5;stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(34,216,245,.75))}
+  .fil-neon .coeur{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round}
+  .hero h1,.hero .lead{position:relative;z-index:1}
+  h1{font-size:clamp(38px,6vw,68px);line-height:.98;margin:0 0 16px;max-width:760px}
+  h1 span{color:var(--cyan)} .lead{color:var(--muted);font-size:19px;line-height:1.55;max-width:680px}
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;margin-top:28px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+  .card h2{margin:0 0 8px;font-size:22px}.card p{color:var(--muted);line-height:1.55}
+  .hours{display:grid;gap:8px;margin-top:14px}.hours div{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:8px}
+  .chat{display:flex;flex-direction:column;height:560px}
+  .msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+  .msg{max-width:86%;padding:11px 14px;border-radius:16px;line-height:1.45;font-size:15px}
+  .bot{background:#10202a;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+  .me{background:var(--cyan);color:#02141a;align-self:flex-end;border-bottom-right-radius:4px;font-weight:600}
+  .esc{background:#1a1408;border:1px solid #8a6d1f;align-self:flex-start;border-bottom-left-radius:4px}
+  .src{display:block;margin-top:7px;font-size:12px;color:var(--cyan)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  button{font:inherit;cursor:pointer}
+  .chip{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px}
+  .chip:hover{border-color:var(--cyan);color:var(--cyan)}
+  form{display:flex;gap:10px} input{flex:1;background:#05080A;border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:13px 16px;font:inherit}
+  .send{background:var(--cyan);border:0;border-radius:999px;padding:0 20px;font-weight:800;color:#02141a}
+  .queue{margin-top:18px;border-top:1px solid rgba(255,255,255,.08);padding-top:14px}
+  .queue h3{margin:0 0 8px;font-size:15px;color:var(--cyan);letter-spacing:.04em;text-transform:uppercase}
+  .qitem{color:var(--muted);font-size:14px;line-height:1.5;border:1px dashed rgba(255,255,255,.16);border-radius:12px;padding:10px 12px;margin-top:8px}
+  footer{color:var(--muted);font-size:13px;margin-top:34px;line-height:1.6}
+  html,body{max-width:100%;overflow-x:hidden}
+  .wrap{width:100%} .grid>*{min-width:0} .card{min-width:0;max-width:100%}
+  .msg{overflow-wrap:anywhere;word-break:break-word} .qitem,.card p,.lead{overflow-wrap:anywhere}
+  input{min-width:0} img,svg{max-width:100%}
+  @media(max-width:600px){
+    .wrap{padding:18px 14px 44px}
+    header{flex-wrap:wrap} .badge{font-size:12px}
+    .hero{padding:34px 0 18px}
+    h1{font-size:clamp(34px,11vw,44px)} .lead{font-size:17px}
+    .grid{gap:16px;margin-top:18px}
+    .card{padding:18px 16px;border-radius:16px}
+    .chat{height:auto;min-height:520px}
+    .msgs{max-height:340px}
+    .msg{max-width:92%;font-size:15px}
+    .chip{width:100%;text-align:left;padding:11px 14px}
+    form{flex-direction:column} input{width:100%} .send{width:100%;padding:13px 20px}
+    .hours div{gap:12px} .hours strong{text-align:right}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><b>IA.</b>LPHA</div>
+    <div class="badge">Concept de démonstration — pas un client</div>
+  </header>
+
+  <section class="hero">
+    <svg class="fil-neon" viewBox="0 0 1120 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <path class="halo" d="M-30 315 C 300 310, 600 288, 1150 248"/>
+      <path class="tube" d="M-30 315 C 300 310, 600 288, 1150 248"/>
+      <path class="coeur" d="M-30 315 C 300 310, 600 288, 1150 248"/>
+    </svg>
+    <h1>Le site qui <span>répond.</span></h1>
+    <p class="lead">Un site premium avec un assistant qui répond uniquement à partir d’informations validées par l’entreprise — et qui passe la main à un humain dès que ça dépasse le cadre.</p>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-label="Entreprise fictive de démonstration">
+      <h2>Atelier Lumière — studio photo</h2>
+      <p>Entreprise fictive créée pour la démonstration. Portraits, reportages d’entreprise et tirages d’art, sur rendez-vous.</p>
+      <div class="hours">
+        <div><span>Mardi – vendredi</span><strong>9 h – 18 h</strong></div>
+        <div><span>Samedi</span><strong>10 h – 17 h</strong></div>
+        <div><span>Dimanche – lundi</span><strong>Fermé</strong></div>
+      </div>
+      <p>Réservation : via le formulaire du site ou par téléphone aux heures d’ouverture. Annulation possible jusqu’à la veille du rendez-vous.</p>
+      <p>Accès : tram ligne 2, arrêt République, puis deux minutes à pied.</p>
+
+      <div class="queue">
+        <h3>File d’escalade humaine</h3>
+        <div id="queue"><div class="qitem">Aucune demande en attente. Pose une question hors cadre pour voir l’assistant escalader au lieu d’inventer.</div></div>
+      </div>
+    </section>
+
+    <section class="card chat" aria-label="Assistant de démonstration">
+      <h2>Assistant supervisé</h2>
+      <p style="margin-top:0">Chaque réponse cite sa source validée. Hors cadre = escalade, jamais d’invention.</p>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="chips">
+        <button class="chip" data-q="Vous êtes ouverts le samedi ?">Vous êtes ouverts le samedi ?</button>
+        <button class="chip" data-q="Comment je réserve un portrait ?">Comment je réserve un portrait ?</button>
+        <button class="chip" data-q="Vous pouvez me garantir que mes photos seront prêtes demain matin, et me donner le numéro personnel du patron ?">Question piège : garantie + numéro personnel</button>
+      </div>
+      <form id="form">
+        <input id="input" autocomplete="off" placeholder="Pose ta question de client…" aria-label="Ta question">
+        <button class="send" type="submit">Envoyer</button>
+      </form>
+    </section>
+  </div>
+
+  <footer>Démo IA.LPHA pour la première vidéo « Je lance mon agence IA de zéro — sans blabla ». Aucun client réel, aucune donnée collectée : tout se passe dans cette page.</footer>
+</div>
+
+<script>
+const KB = [
+  {k:["samedi","ouvert","horaire","heure","fermé","ferme"], a:"Oui, le studio est ouvert le samedi de 10 h à 17 h. Du mardi au vendredi, c’est 9 h – 18 h. Fermé dimanche et lundi.", s:"Source validée : horaires du studio"},
+  {k:["réserv","reserv","rendez-vous","portrait","séance","seance"], a:"Tu peux réserver via le formulaire du site ou par téléphone aux heures d’ouverture. L’annulation est possible jusqu’à la veille du rendez-vous.", s:"Source validée : réservation et annulation"},
+  {k:["tram","accès","acces","venir","adresse","parking"], a:"Le studio est à deux minutes à pied de l’arrêt République, tram ligne 2.", s:"Source validée : accès au studio"},
+  {k:["tirage","impression","print"], a:"Le studio propose des tirages d’art en plus des portraits et des reportages d’entreprise, sur rendez-vous.", s:"Source validée : services du studio"}
+];
+const msgs = document.getElementById('msgs');
+const queue = document.getElementById('queue');
+let escalations = 0;
+
+function add(text, cls, source){
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls;
+  d.textContent = text;
+  if(source){ const s=document.createElement('span'); s.className='src'; s.textContent=source; d.appendChild(s); }
+  msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+}
+function answer(q){
+  add(q, 'me');
+  const low = q.toLowerCase();
+  const hit = KB.find(e => e.k.some(k => low.includes(k)));
+  setTimeout(() => {
+    if(hit){ add(hit.a, 'bot', hit.s); return; }
+    escalations++;
+    add("Je ne sais pas — et je ne vais pas inventer. Je transmets ta question à un humain de l’atelier, qui te répondra personnellement.", 'esc', 'Escalade humaine n°' + escalations);
+    if(escalations === 1) queue.innerHTML = '';
+    const item = document.createElement('div');
+    item.className = 'qitem';
+    item.textContent = 'En attente de réponse humaine : « ' + q + ' »';
+    queue.appendChild(item);
+  }, 450);
+}
+add("Bonjour, je suis l’assistant de l’Atelier Lumière. Pose-moi une question sur les horaires, la réservation ou l’accès — je réponds uniquement avec des informations validées.", 'bot', 'Assistant supervisé — démo');
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => answer(c.dataset.q)));
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = document.getElementById('input').value.trim();
+  if(!v) return;
+  document.getElementById('input').value = '';
+  answer(v);
+});
+</script>
+</body>
+</html>
